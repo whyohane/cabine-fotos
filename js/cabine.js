@@ -28,8 +28,8 @@
   /* ---------- Modo revisão: ?state=… ---------- */
   if (params.get("state")) { setState(params.get("state")); return; }
 
-  const RING = ["var(--brand-1)", "var(--brand-4)", "var(--brand-2)"];   // rosa → roxo → azul
-  let busy = false, runId = 0, tickCount = 0;
+  const RING = { 3: "var(--ring-3)", 2: "var(--ring-2)", 1: "var(--ring-1)" };   // lima → rosa → roxo (Figma)
+  let busy = false, runId = 0;
   let shots = [];          // canvases das 3 fotos (já com filtro)
   let session = null;      // { id, files: {nome: Blob} }
   let objectUrls = [];
@@ -178,19 +178,21 @@
     return t.toDataURL("image/jpeg", 0.8);
   }
 
+  /* Miniaturas: coluna da câmera (contagem) e linha do "Montando suas fotos..." */
   function renderThumbs() {
-    $$(".thumbs .thumb").forEach((li, i) => {
-      li.innerHTML = shots[i] ? `<img src="${thumbnail(shots[i])}" alt="Foto ${i + 1}">` : "";
-    });
+    const thumbs = shots.map((s) => (s ? thumbnail(s) : ""));
+    [".thumbs .thumb", ".proc-thumbs .thumb"].forEach((sel) => $$(sel).forEach((li, i) => {
+      li.innerHTML = thumbs[i] ? `<img src="${thumbs[i]}" alt="Foto ${i + 1}">` : "";
+    }));
   }
 
   /* =========================================================
-     CONTAGEM — pulso colorido a cada segundo
+     CONTAGEM — anel muda de cor a cada número (3 lima, 2 rosa, 1 roxo)
      ========================================================= */
   function tick(n) {
     const ring = $(".ring");
     $("#countdown-number").textContent = n;
-    ring.style.setProperty("--ring-color", RING[tickCount++ % RING.length]);
+    ring.style.setProperty("--ring-color", RING[n] || RING[1]);
     ring.classList.remove("is-tick"); void ring.offsetWidth; ring.classList.add("is-tick");
   }
 
@@ -224,7 +226,7 @@
     clearTimeout(idleTimer);
     busy = true;
     const my = ++runId;
-    shots = []; tickCount = 0;
+    shots = [];
     renderThumbs();
     for (let i = 0; i < 3; i++) {
       setState("countdown");
@@ -256,7 +258,7 @@
       session = { id: PhotoStore.newId(), files };
       if (DEV) console.info("[cabine] sessão", session.id, sessionUrl(session.id));
       // prévia da tira na tela do QR
-      $$(".strip__photo").forEach((el, i) => { el.innerHTML = `<img src="${objectUrl(files["foto-" + (i + 1)])}" alt="Foto ${i + 1}">`; });
+      $$(".tira__foto").forEach((el, i) => el.setAttribute("href", objectUrl(files["foto-" + (i + 1)])));
     } catch (e) {
       console.error("[cabine] montagem:", e);
     }
@@ -308,7 +310,7 @@
     cameraOff();
     shots = []; session = null;
     objectUrls.forEach((u) => URL.revokeObjectURL(u)); objectUrls = [];
-    $$(".strip__photo").forEach((el) => (el.innerHTML = ""));
+    $$(".tira__foto").forEach((el) => el.removeAttribute("href"));
     $("#qr-code").removeAttribute("src");
     renderThumbs();
     setFilter("none");
@@ -320,6 +322,7 @@
      EVENTOS
      ========================================================= */
   $("#btn-begin").addEventListener("click", begin);
+  $("#btn-back").addEventListener("click", toInicio);
 
   /* =========================================================
      GALERIA (só no celular): até 3 fotos → só os templates
