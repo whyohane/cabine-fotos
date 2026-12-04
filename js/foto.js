@@ -77,13 +77,15 @@
   function openViewer(btn) {
     current = FILE_OF[btn.dataset.open];
     lastFocus = btn;
+    const isPhoto = current.startsWith("foto");
     media.innerHTML = "";
-    media.classList.toggle("is-photo", current.startsWith("foto"));
+    const frame = document.createElement("div");      // contorno degradê do Figma
+    frame.className = "viewer__frame " + (isPhoto ? "viewer__frame--photo" : "viewer__frame--story");
     const img = document.createElement("img");
     img.src = urls[current];
     img.alt = btn.getAttribute("aria-label").replace(/^Abrir /, "");
-    img.className = current.startsWith("foto") ? "viewer__img viewer__img--photo" : "tpl";
-    media.appendChild(img);
+    frame.appendChild(img);
+    media.appendChild(frame);
     viewer.classList.remove("is-closing");
     viewer.hidden = false;
     $("#btn-save").focus();
@@ -104,27 +106,47 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeViewer(); });
 
   /* =========================================================
-     SALVAR — Web Share com arquivo (no iPhone: "Salvar imagem" vai direto para Fotos).
-     Sem suporte → download comum.
+     SALVAR e COMPARTILHAR
+     - Compartilhar: folha de compartilhamento com o arquivo (Instagram, WhatsApp…).
+     - Salvar: no iPhone/iPad o download não vai para Fotos, então abre a mesma folha
+       (lá "Salvar imagem" grava em Fotos); nos outros aparelhos, download direto.
+     Sem Web Share → download comum.
      ========================================================= */
-  $("#btn-save").addEventListener("click", async () => {
-    const name = current;
-    const filename = `uxfor-design-e-produto-${name}.jpg`;
-    let blob = blobs[name];
-    if (!blob) { try { blob = blobs[name] = await (await fetch(urls[name])).blob(); } catch (e) { /* segue p/ link */ } }
+  const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);   // iPad se diz Mac
 
-    if (blob && navigator.canShare) {
-      const file = new File([blob], filename, { type: "image/jpeg" });
-      if (navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file] }); return; }
-        catch (e) { if (e.name === "AbortError") return; }   // pessoa fechou a folha: tudo certo
-      }
-    }
+  async function getBlob(name) {
+    if (!blobs[name]) { try { blobs[name] = await (await fetch(urls[name])).blob(); } catch (e) { /* segue p/ link */ } }
+    return blobs[name];
+  }
+
+  /* true = a folha abriu (ou a pessoa fechou); false = sem suporte → download */
+  async function shareFile(blob, filename) {
+    if (!blob || !navigator.canShare) return false;
+    const file = new File([blob], filename, { type: "image/jpeg" });
+    if (!navigator.canShare({ files: [file] })) return false;
+    try { await navigator.share({ files: [file] }); }
+    catch (e) { if (e.name !== "AbortError") return false; }   // AbortError: pessoa fechou a folha
+    return true;
+  }
+
+  function download(blob, name, filename) {
     const a = document.createElement("a");
     a.href = blob ? URL.createObjectURL(blob) : urls[name];
     a.download = filename;
     a.target = "_blank";
     a.rel = "noopener";
     document.body.appendChild(a); a.click(); a.remove();
-  });
+  }
+
+  async function deliver(viaShare) {
+    const name = current;
+    const filename = `cocoaheads-fortaleza-${name}.jpg`;
+    const blob = await getBlob(name);
+    if (viaShare && await shareFile(blob, filename)) return;
+    download(blob, name, filename);
+  }
+
+  $("#btn-save").addEventListener("click", () => deliver(IS_IOS));
+  $("#btn-share").addEventListener("click", () => deliver(true));
 })();

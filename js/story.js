@@ -1,17 +1,19 @@
 /* Monta o template de stories (1080×1920) com as 3 fotos.
-   Uso: const blob = await composeStory('escuro' | 'claro', [img1, img2, img3], base)
-   img = HTMLImageElement | HTMLCanvasElement | ImageBitmap (qualquer proporção: é cortada em "cover").
+   Uso: const canvas = await composeStory('escuro' | 'claro', [img1, img2, img3], base)
+   img = HTMLImageElement | HTMLCanvasElement | ImageBitmap (qualquer proporção: é cortada em "cover", quadrada).
    base = caminho da pasta assets (padrão "assets").
-   Camadas: template (fundo, tira, letras, adesivos) → fotos nos 3 espaços → balões Produto/Design por cima. */
+   Camadas: template-<variante>.svg (fundo, pixels, tira, logo, "COCOAHEADS 2026")
+            → 3 fotos nos espaços quadrados da tira
+            → tags-<variante>.svg (etiquetas tech / code / cocoa / design por cima das fotos).
+   Fonte: Figma rdpFXy9uJGX80l7lT7bTFu, componentes "Instagram story - 4" (escuro) e "- 7" (claro).
+   Os SVGs estão no tamanho do Figma (~375×666) e escalam para 1080×1920. */
 (function () {
   const W = 1080, H = 1920;
-  // Espaços das fotos, medidos no Figma (frames 1:2 e 1:4). Inclinação −5,3°.
-  const SLOT = { w: 407.91, h: 414.92, a: 0.99572, b: -0.09244, c: 0.09244, d: 0.99572 };
-  const SLOTS = [[204.94, 252.70], [246.99, 705.68], [289.04, 1158.65]];
-  const CHIPS = [
-    { file: 'chip-design.svg', x: 660, y: 644, w: 209, h: 100 },
-    { file: 'chip-produto.svg', x: 60, y: 1060, w: 220, h: 95 }, // cursor sobrepõe o canto da foto 3
-  ];
+  // Espaços das fotos em unidades do SVG (x, y, lado), medidos no Figma.
+  const LAYOUT = {
+    escuro: { vw: 374.739, slots: [[112.776, 84.2441], [112.776, 243.479], [112.776, 402.713]], side: 148.449 },
+    claro:  { vw: 374.996, slots: [[112.725, 84.0737], [112.725, 243.417], [112.725, 402.761]], side: 148.55 },
+  };
   const cache = {};
   function load(src) {
     return cache[src] || (cache[src] = new Promise((ok, fail) => {
@@ -21,22 +23,24 @@
   function size(img) { return [img.naturalWidth || img.videoWidth || img.width, img.naturalHeight || img.videoHeight || img.height]; }
 
   async function composeStory(variant, photos, base = 'assets') {
-    const url = (f) => (window.STORY_ASSETS && window.STORY_ASSETS[f]) || base + '/stories/' + f;
-    const [tpl, ...chips] = await Promise.all([load(url('template-' + variant + '.svg')), ...CHIPS.map((c) => load(url(c.file)))]);
+    const L = LAYOUT[variant];
+    const k = W / L.vw;
+    const [tpl, tags] = await Promise.all([
+      load(`${base}/stories/template-${variant}.svg`),
+      load(`${base}/stories/tags-${variant}.svg`),
+    ]);
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const ctx = cv.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(tpl, 0, 0, W, H);
+    const side = L.side * k;
     photos.forEach((img, i) => {
-      if (!img || !SLOTS[i]) return;
+      if (!img || !L.slots[i]) return;
       const [iw, ih] = size(img);
-      const s = Math.max(SLOT.w / iw, SLOT.h / ih);          // cover
-      const sw = SLOT.w / s, sh = SLOT.h / s;
-      ctx.save();
-      ctx.setTransform(SLOT.a, SLOT.b, SLOT.c, SLOT.d, SLOTS[i][0], SLOTS[i][1]);
-      ctx.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 0, 0, SLOT.w, SLOT.h);
-      ctx.restore();
+      const c = Math.min(iw, ih);                       // cover num quadrado
+      ctx.drawImage(img, (iw - c) / 2, (ih - c) / 2, c, c, L.slots[i][0] * k, L.slots[i][1] * k, side, side);
     });
-    CHIPS.forEach((c, i) => ctx.drawImage(chips[i], c.x, c.y, c.w, c.h));
+    ctx.drawImage(tags, 0, 0, W, H);
     return cv;
   }
   window.composeStory = composeStory;
