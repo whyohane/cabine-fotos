@@ -5,8 +5,8 @@
 window.CABINE_CONFIG = {
   // Supabase (Project Settings → API). A chave "anon/public" pode ficar aqui:
   // ela só consegue ENVIAR e LER arquivos do bucket abaixo (regras no LEIA-ME).
-  supabaseUrl: "",            // ex.: "https://abcdefgh.supabase.co"
-  supabaseKey: "",            // ex.: "sb_publishable_..." (ou a antiga "eyJhbGciOi...")
+  supabaseUrl: "https://frvvenvwwcihpurfucfg.supabase.co",          // ex.: "https://abcdefgh.supabase.co"
+  supabaseKey: "sb_publishable_UBAwqjZBzsxRSYCE3JUoRg_E8rqKnvL",          // ex.: "sb_publishable_..." (ou a antiga "eyJhbGciOi...")
   bucket: "cabine-fotos",
 
   // Endereço público onde o site está publicado (é para onde o QR code aponta).
