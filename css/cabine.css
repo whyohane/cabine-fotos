@@ -33,12 +33,10 @@ body[data-state="countdown"], body[data-state="flash"], body[data-state="process
 
 .stage { position: fixed; inset: 0; overflow: hidden; }
 
-/* Ao puxar a tela (elástico do iPhone), a faixa de pixels do topo "continua" para cima:
-   a primeira linha dela é roxa de ponta a ponta. Fica fora da tela, só aparece no puxão. */
-.booth::before {
-  content: ""; position: fixed; left: 0; right: 0; bottom: 100%; height: 100vh;
-  background: var(--purple-500); pointer-events: none;
-}
+/* Página travada na tela: sem rolagem, o iPhone não "estica" a tela ao puxar
+   (o que cortava os pixels do topo e do canto). */
+html { height: 100%; overflow: hidden; }
+.booth { position: fixed; inset: 0; }
 
 /* ---------- Pixels roxos (presos às bordas da tela) ---------- */
 .px { position: absolute; height: auto; max-width: none; pointer-events: none; z-index: 1; }
@@ -126,38 +124,50 @@ body[data-state="camera"] .back .icon, body[data-state="countdown"] .back .icon,
 .inicio__mug {
   left: calc(var(--u) * 590.8); top: calc(var(--u) * 375.9);
   width: calc(var(--u) * 330.4); aspect-ratio: 331 / 411;
-  animation: mug-float 4s ease-in-out infinite;
 }
-@keyframes mug-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(var(--u) * -8); } }
 
-/* Fumaça: no caneca.svg (331×411) os 3 fios ficam acima de y = 83,2 (20,24%),
-   em x 41–71, 112–142 e 183–206. Cada cópia mostra só um fio.
-   Movimento do Figma (nó 53:3397 "Vapor 3 • fluxo 2"), ciclo de 4 s:
-   - cresce a partir da base: escala 0,88→1,29 (largura) e 0,69→1,48 (altura), e recomeça;
-   - opacidade 0,04 → 0,82 (meio do ciclo) → 0,04;
-   - balança ±5° (0,0868 rad) em seno, com a base como pivô.
-   Os 3 fios usam o mesmo movimento, defasados em 1/3 do ciclo. */
+/* =========================================================
+   Café • vapor animado (Figma 53:1430)
+   Xícara parada + 3 fios de vapor, cada um com 2 fluxos sobrepostos (meio ciclo de diferença,
+   para a fumaça nunca sumir). Os fios são recortes do próprio caneca.svg (331×411): acima de
+   y = 83,2 (20,24%), em x 41–71, 112–142 e 183–206 — as mesmas posições dos vapores do Figma.
+   Cada fluxo, a partir da base do fio:
+   - cresce: escala 0,88→1,29 (largura) e 0,68→1,48 (altura) ao longo do ciclo, e recomeça;
+   - opacidade ~0 → 0,82 no meio do ciclo → ~0;
+   - balança ±5° (0,0873 rad) em seno, com o mesmo período do ciclo.
+   Ciclo (--T): 4 s nos fios 1 e 3, 6 s no fio 2.
+   --g = adiantamento do crescimento, --s = adiantamento do balanço (s), medidos no Figma
+   (amostras a cada 0,125 s da linha do tempo de 12 s).
+   ========================================================= */
 .inicio__mug img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mug__body { clip-path: inset(20.24% 0 0 0); }
 .mug__steam {
   animation:
-    steam-grow 4s linear infinite,
-    steam-sway 2s ease-in-out -0.75s infinite alternate;
+    steam-grow var(--T) linear calc(var(--g) * -1s) infinite,
+    steam-sway calc(var(--T) / 2) ease-in-out calc(var(--s) * -1s) infinite alternate;
 }
-.mug__steam--1 { clip-path: inset(0 78% 79.76% 11.5%);   transform-origin: 16.9% 20.24%; }
-.mug__steam--2 { clip-path: inset(0 56.5% 79.76% 33.5%); transform-origin: 38.4% 20.24%; animation-delay: -1.33s, -2.08s; }
-.mug__steam--3 { clip-path: inset(0 37.2% 79.76% 54.8%); transform-origin: 58.8% 20.24%; animation-delay: -2.67s, -3.42s; }
+.mug__steam--1 { clip-path: inset(0 78% 79.76% 11.5%);   transform-origin: 16.9% 20.24%; --T: 4s; }
+.mug__steam--2 { clip-path: inset(0 56.5% 79.76% 33.5%); transform-origin: 38.3% 20.24%; --T: 6s; }
+.mug__steam--3 { clip-path: inset(0 37.2% 79.76% 54.8%); transform-origin: 58.8% 20.24%; --T: 4s; }
+.mug__steam--1.is-a { --g: 0;     --s: 3; }       /* Vapor 1 • fluxo 1 (53:1432) */
+.mug__steam--1.is-b { --g: 2;     --s: 1; }       /* Vapor 1 • fluxo 2 (53:1825) */
+.mug__steam--2.is-a { --g: 0.875; --s: 0.75; }    /* Vapor 2 • fluxo 1 (53:2218) */
+.mug__steam--2.is-b { --g: 3.875; --s: 3.75; }    /* Vapor 2 • fluxo 2 (53:2611) */
+.mug__steam--3.is-a { --g: 1.25;  --s: 2.125; }   /* Vapor 3 • fluxo 1 (53:3004) */
+.mug__steam--3.is-b { --g: 3.25;  --s: 0.125; }   /* Vapor 3 • fluxo 2 (53:3397) */
 @keyframes steam-grow {
-  0%   { scale: 0.883 0.686; opacity: 0.04; }
+  0%   { scale: 0.88 0.68; opacity: 0.02; }
+  25%  { opacity: 0.58; }
   50%  { opacity: 0.82; }
-  100% { scale: 1.29 1.48; opacity: 0.04; }
+  75%  { opacity: 0.58; }
+  100% { scale: 1.29 1.48; opacity: 0.02; }
 }
 @keyframes steam-sway {
   from { rotate: -5deg; }
   to   { rotate: 5deg; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mug__steam { animation: none !important; opacity: 1; transform: none; }
+  .mug__steam { animation: none !important; opacity: 0.82; scale: none; rotate: none; }
 }
 
 .inicio__cta {
@@ -489,15 +499,6 @@ body:not([data-state="camera"]) .meta { visibility: hidden; }
 .only-phone { display: none !important; }
 .preview { display: none; }
 @media (max-width: 600px) and (orientation: portrait) {
-  /* Embaixo, o canto de pixels "continua" para baixo no puxão: a última linha do
-     pixels-canto.svg (460 de largura) é roxa em 0–244,5 e 373,5–460. */
-  .booth::after {
-    content: ""; position: fixed; left: 0; top: 100%; height: 100vh;
-    width: calc(var(--m) * 230);
-    background: linear-gradient(90deg, var(--purple-500) 0 53.2%, transparent 53.2% 81.2%, var(--purple-500) 81.2% 100%);
-    pointer-events: none;
-  }
-
   .only-desk { display: none !important; }
   .only-phone { display: revert !important; }
   .panel__actions.only-phone { display: flex !important; }
