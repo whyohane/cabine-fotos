@@ -18,6 +18,9 @@
   Ao tocar numa imagem: abre o visualizador (#viewer) com "Salvar" e "Compartilhar".
 -->
 <body class="foto" data-state="ready">
+  <!-- A rolagem acontece aqui dentro (e não na página), para o iPhone não "esticar"
+       a tela além do topo/fim e cortar os pixels. -->
+  <div class="scroller"><div class="page">
 
   <!-- Pixels da identidade (decoração) -->
   <img class="px px--top" src="assets/cocoa/pixels-topo-celular.svg" alt="">
@@ -76,6 +79,8 @@
     <p class="state__text">O link pode ter expirado (as fotos ficam disponíveis por 30 dias) ou o QR code não foi lido por inteiro.</p>
     <p class="state__text">Tente ler o QR code de novo ou fale com a organização do evento.</p>
   </main>
+
+  </div></div><!-- /.page /.scroller -->
 
   <!-- ================= VISUALIZADOR (ao tocar numa imagem) ================= -->
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Imagem ampliada" hidden>

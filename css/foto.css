@@ -8,35 +8,31 @@ body[data-state="loading"] [data-show~="loading"],
 body[data-state="expired"] [data-show~="expired"] { display: flex !important; }
 body[data-state="ready"]   [data-show~="ready"]   { display: block !important; }
 
+/* A página não rola (o iPhone "esticava" a tela e cortava os pixels).
+   Quem rola é o .scroller, que não estica (overscroll-behavior). */
+html { height: 100%; overflow: hidden; }
 body.foto {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  position: fixed; inset: 0;
   max-width: 480px;
   margin: 0 auto;
-  overflow-x: hidden;
+  overflow: hidden;
   font-family: var(--font-display);
   background: var(--color-bg);
   color: var(--color-text);
 }
+.scroller {
+  position: absolute; inset: 0;
+  overflow-x: hidden; overflow-y: auto;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+.page { position: relative; min-height: 100%; }
 
 /* ---------- Pixels da identidade ---------- */
 .px { position: fixed; z-index: 0; pointer-events: none; user-select: none; }
 .px--top { top: 0; left: 50%; translate: -50% 0; width: max(100%, 369.5px); max-width: 480px; }
 .px--bl { left: 0; bottom: 0; width: 230px; }
-/* Elástico do iPhone: a faixa do topo continua roxa para cima e o canto de baixo
-   continua para baixo (última linha do pixels-canto.svg: roxo em 0–53,2% e 81,2–100%).
-   position: fixed para não aumentar a rolagem da página. */
-body.foto::before, body.foto::after {
-  content: ""; position: fixed; z-index: 0; height: 100vh; pointer-events: none;
-  left: max(0px, calc(50% - 240px));
-}
-body.foto::before { bottom: 100%; width: min(100%, 480px); background: var(--purple-500); }
-body.foto::after {
-  top: 100%; width: 230px;
-  background: linear-gradient(90deg, var(--purple-500) 0 53.2%, transparent 53.2% 81.2%, var(--purple-500) 81.2% 100%);
-}
-.foto > .px { position: absolute; }          /* presos ao topo e ao pé da página, rolam junto */
+.page > .px { position: absolute; }          /* presos ao topo e ao pé do conteúdo, rolam junto */
 
 /* ---------- Topo: casa/voltar + logo ---------- */
 .top {

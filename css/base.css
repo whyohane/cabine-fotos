@@ -104,8 +104,8 @@
 /* ---------- Reset mínimo ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-/* Sem o "elástico" ao puxar a tela além do fim (iOS 16+, Android, Chrome/Safari no Mac).
-   Onde o navegador ignorar, cabine.css/foto.css pintam a área de fora com a cor dos pixels. */
+/* Sem o "elástico" ao puxar a tela além do fim. Só isso não basta no iPhone:
+   cabine.css e foto.css também impedem a página de rolar (veja lá). */
 html, body { overscroll-behavior: none; }
 body {
   background: var(--color-bg);
