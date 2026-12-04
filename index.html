@@ -65,14 +65,20 @@
     <section class="inicio" data-show="inicio" aria-labelledby="inicio-title">
       <h1 class="visually-hidden" id="inicio-title">CocoaHeads Photobooth · CocoaHeads Fortaleza · 05/12 no Ninna Hub</h1>
       <img class="inicio__title" src="assets/cocoa/titulo.svg" alt="">
-      <img class="inicio__mug" src="assets/cocoa/caneca.svg" alt="">
+      <!-- Caneca: base fixa + 3 fios de fumaça recortados da mesma imagem, cada um animado -->
+      <div class="inicio__mug" aria-hidden="true">
+        <img class="mug__body" src="assets/cocoa/caneca.svg" alt="">
+        <img class="mug__steam mug__steam--1" src="assets/cocoa/caneca.svg" alt="">
+        <img class="mug__steam mug__steam--2" src="assets/cocoa/caneca.svg" alt="">
+        <img class="mug__steam mug__steam--3" src="assets/cocoa/caneca.svg" alt="">
+      </div>
       <button class="glass-btn inicio__cta" type="button" id="btn-begin">
         <span class="icon inicio__cta-icon" aria-hidden="true"><svg viewBox="0 0 36.84 31.3579" fill="none"><path d="M5.26286 6.9075H9.64857L12.9379 1.42536H23.9021L27.1914 6.9075H31.5771C32.5949 6.9075 33.571 7.31181 34.2907 8.03148C35.0103 8.75115 35.4146 9.72723 35.4146 10.745V26.095C35.4146 27.1128 35.0103 28.0889 34.2907 28.8085C33.571 29.5282 32.5949 29.9325 31.5771 29.9325H5.26286C4.24509 29.9325 3.26901 29.5282 2.54934 28.8085C1.82966 28.0889 1.42536 27.1128 1.42536 26.095V10.745C1.42536 9.72723 1.82966 8.75115 2.54934 8.03148C3.26901 7.31181 4.24509 6.9075 5.26286 6.9075Z" stroke-width="2.85071" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M25.547 17.8719C25.547 21.8079 22.3562 24.9987 18.4202 24.9987C14.4842 24.9987 11.2934 21.8079 11.2934 17.8719C11.2934 13.9359 14.4842 10.7451 18.4202 10.7451C22.3562 10.7451 25.547 13.9359 25.547 17.8719Z" stroke-width="2.85071" stroke="currentColor"/></svg></span>
         Registre esse momento
       </button>
 
       <!-- Créditos da criadora original da cabine: manter em qualquer redesign -->
-      <p class="credito">Cabine criada por Vanessa Sousa · github.com/vsous</p>
+      <p class="credito creditos panel__creditos">Créditos <b>@vanne.dsg</b> · <b>github.com/vsous</b></p>
     </section>
 
     <!-- ---------- ESCOLHA (só no celular): câmera ou galeria ---------- -->
@@ -146,7 +152,7 @@
         <li class="thumb grad-border"></li>
         <li class="thumb grad-border"></li>
       </ol>
-      <p class="creditos panel__creditos">Créditos <b>@vanne.dsg</b></p>
+      <p class="creditos panel__creditos">Créditos <b>@vanne.dsg</b> · <b>github.com/vsous</b></p>
     </section>
 
     <!-- ---------- QR (Figma 40:5724) ---------- -->
@@ -206,7 +212,7 @@
         </button>
       </div>
       <p class="panel__help">Se continuar, chame alguém da organização.</p>
-      <p class="creditos panel__creditos">Créditos <b>@vanne.dsg</b></p>
+      <p class="creditos panel__creditos">Créditos <b>@vanne.dsg</b> · <b>github.com/vsous</b></p>
     </section>
 
     <!-- ---------- ERRO DE CÂMERA ---------- -->
@@ -227,7 +233,7 @@
           Usar fotos da galeria
         </button>
       </div>
-      <p class="creditos panel__creditos">Créditos <b>@vanne.dsg</b></p>
+      <p class="creditos panel__creditos">Créditos <b>@vanne.dsg</b> · <b>github.com/vsous</b></p>
     </section>
 
   </div>
