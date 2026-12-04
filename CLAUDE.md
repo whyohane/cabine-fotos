@@ -4,7 +4,7 @@ Branch `cocoa-heads-fortaleza`: adaptação da cabine criada por **Vanessa Sousa
 
 Photo booth web. Um MacBook numa cabine mostra a câmera; a pessoa tira 3 fotos (contagem de 3 s cada, com filtro opcional), a cabine monta 2 templates de stories (fundo preto e fundo branco) e mostra um QR code. O QR abre `foto.html?id=…` no celular com os 2 stories + as 3 fotos para salvar.
 
-**Status:** identidade visual do CocoaHeads aplicada (Figma `rdpFXy9uJGX80l7lT7bTFu`, seção "CLAUDE É AQUI" `29:1475`: notebook `29:1476`…`29:2007`, QR `40:5724`; celular `40:3032`…`40:3739`). Além da `.credito`, as telas de carregamento/erro trazem "Créditos @vanne.dsg" (`.creditos`), como no Figma. Supabase próprio ainda não configurado → hoje roda em modo local. Para publicar: `LEIA-ME.md` (Supabase + GitHub Pages em `whyohane.github.io/cabine-fotos`).
+**Status:** identidade visual do CocoaHeads aplicada (Figma `rdpFXy9uJGX80l7lT7bTFu`, seção "CLAUDE É AQUI" `29:1475`: notebook `29:1476`…`29:2007`, QR `40:5724`; celular `40:3032`…`40:3739`). Créditos num formato só em todas as telas: "Créditos @vanne.dsg · github.com/vsous" (`.creditos`). Na cabine é texto sem link (ninguém sai da cabine sem querer); no `foto.html` são links para instagram.com/vanne.dsg e github.com/vsous. Supabase próprio ainda não configurado → hoje roda em modo local. Para publicar: `LEIA-ME.md` (Supabase + GitHub Pages em `whyohane.github.io/cabine-fotos`).
 
 ## Stack e regras
 

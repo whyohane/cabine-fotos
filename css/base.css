@@ -77,12 +77,14 @@
   --color-tile: var(--gray-800);
   --color-tile-phone: var(--ink-850);
   --color-focus: var(--lime-400);
+  /* Botão redondo de voltar/casa (Figma 40:5524): cinza translúcido */
+  --color-round-btn: rgba(110, 110, 110, 0.1);
+  --color-round-btn-border: rgba(255, 255, 255, 0.14);
 
   /* Contorno degradê da identidade: rosa → roxo → lima */
   --gradient-brand: linear-gradient(90deg, var(--pink-500), var(--purple-500) 50%, var(--lime-500));
   /* Botão "vidro" escuro (Figma: Botão / Liquid Glass · Dark) */
   --gradient-glass: linear-gradient(180deg, rgba(45, 45, 50, 0.65) 0%, rgba(0, 0, 0, 0.57) 25%, rgba(37, 40, 55, 0.45) 58%, rgba(0, 0, 0, 0.52) 85%, rgba(0, 0, 0, 0.57) 100%);
-  --gradient-back: linear-gradient(135deg, #000 14%, var(--purple-500) 50%, #000 86%);
 
   /* Cores do anel da contagem (3 → 2 → 1) */
   --ring-3: var(--lime-400);
@@ -102,6 +104,9 @@
 /* ---------- Reset mínimo ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+/* Sem o "elástico" ao puxar a tela além do fim (iOS 16+, Android, Chrome/Safari no Mac).
+   Onde o navegador ignorar, cabine.css/foto.css pintam a área de fora com a cor dos pixels. */
+html, body { overscroll-behavior: none; }
 body {
   background: var(--color-bg);
   color: var(--color-text);
