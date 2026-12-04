@@ -24,6 +24,18 @@ body.foto {
 .px { position: fixed; z-index: 0; pointer-events: none; user-select: none; }
 .px--top { top: 0; left: 50%; translate: -50% 0; width: max(100%, 369.5px); max-width: 480px; }
 .px--bl { left: 0; bottom: 0; width: 230px; }
+/* Elástico do iPhone: a faixa do topo continua roxa para cima e o canto de baixo
+   continua para baixo (última linha do pixels-canto.svg: roxo em 0–53,2% e 81,2–100%).
+   position: fixed para não aumentar a rolagem da página. */
+body.foto::before, body.foto::after {
+  content: ""; position: fixed; z-index: 0; height: 100vh; pointer-events: none;
+  left: max(0px, calc(50% - 240px));
+}
+body.foto::before { bottom: 100%; width: min(100%, 480px); background: var(--purple-500); }
+body.foto::after {
+  top: 100%; width: 230px;
+  background: linear-gradient(90deg, var(--purple-500) 0 53.2%, transparent 53.2% 81.2%, var(--purple-500) 81.2% 100%);
+}
 .foto > .px { position: absolute; }          /* presos ao topo e ao pé da página, rolam junto */
 
 /* ---------- Topo: casa/voltar + logo ---------- */
@@ -37,9 +49,9 @@ body.foto {
   display: grid; place-items: center;
   width: 44.5px; height: 44.5px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--color-round-btn-border);
   border-radius: 50%;
-  background: var(--gradient-back);
+  background: var(--color-round-btn);
   color: var(--white-pure);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -161,8 +173,9 @@ body.foto {
 .viewer__actions { flex: none; display: flex; gap: 12px; width: 100%; max-width: 299px; }
 .act {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  height: 51px; padding: 0 16px;
-  border-radius: 14px;
+  height: 55.5px; padding: 0 16px;
+  border-radius: 17px;
+  color: var(--white);
   font-family: var(--font-ui); font-size: 16px; font-weight: 600;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -170,8 +183,10 @@ body.foto {
 }
 .act:active { transform: scale(0.97); }
 .act img { width: auto; height: 17px; }
-.act--save { flex: 112; border: 1px solid var(--purple-500); background: var(--gray-800); color: var(--white-pure); }
-.act--share { flex: 149; border: 0; background: var(--white-pure); color: #1f1f1f; }
+/* Mesmo estilo dos botões do celular na cabine (Figma 40:3495): principal roxo, secundário escuro com contorno degradê */
+.act:hover { filter: brightness(1.12); }
+.act--save { flex: 1; border: 2px solid transparent; background: linear-gradient(var(--color-surface-button), var(--color-surface-button)) padding-box, var(--gradient-brand) border-box; }
+.act--share { flex: 1.33; border: 0; background: var(--color-brand); }
 
 /* Fechando: mesmo movimento da abertura, ao contrário (um pouco mais rápido) */
 .viewer.is-closing .viewer__backdrop,
@@ -201,11 +216,10 @@ body.foto {
 .credito {
   margin-top: 36px;
   text-align: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
-  color: var(--color-text-muted);
 }
-.credito a { color: inherit; text-underline-offset: 3px; }
+/* Mesmo formato da cabine (.creditos): rótulo apagado, @ e github em branco — aqui como links */
+.credito a { font-weight: 600; color: var(--color-text); text-underline-offset: 3px; }
 /* fica legível mesmo quando passa por cima dos pixels do canto */
 .credito { display: table; margin-left: auto; margin-right: auto; padding: 4px 8px; border-radius: 6px; background: var(--color-bg); }
