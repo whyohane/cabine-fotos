@@ -83,6 +83,12 @@
 
   /* Contorno degradê da identidade: rosa → roxo → lima */
   --gradient-brand: linear-gradient(90deg, var(--pink-500), var(--purple-500) 50%, var(--lime-500));
+  /* Mesmo degradê em movimento (contorno dos botões): 2 períodos rosa→roxo→lima→roxo→rosa numa
+     imagem de 400% da largura; o botão mostra 1/4 dela (= rosa→roxo→lima, igual ao parado).
+     Uso: var(--gradient-brand-loop) var(--flow, 0%) 0 / 400% 100% border-box + animation: border-flow */
+  --gradient-brand-loop: linear-gradient(90deg,
+    var(--pink-500) 0%, var(--purple-500) 12.5%, var(--lime-500) 25%, var(--purple-500) 37.5%,
+    var(--pink-500) 50%, var(--purple-500) 62.5%, var(--lime-500) 75%, var(--purple-500) 87.5%, var(--pink-500) 100%);
   /* Botão "vidro" escuro (Figma: Botão / Liquid Glass · Dark) */
   --gradient-glass: linear-gradient(180deg, rgba(45, 45, 50, 0.65) 0%, rgba(0, 0, 0, 0.57) 25%, rgba(37, 40, 55, 0.45) 58%, rgba(0, 0, 0, 0.52) 85%, rgba(0, 0, 0, 0.57) 100%);
 
@@ -155,7 +161,8 @@ h1, h2, h3, p { margin: 0; }
   display: inline-flex; align-items: center; justify-content: center;
   border: var(--bw) solid transparent;
   border-radius: var(--r) var(--r) 0 var(--r);
-  background: var(--gradient-glass) padding-box, linear-gradient(#000, #000) padding-box, var(--gradient-brand) border-box;
+  background: var(--gradient-glass) padding-box, linear-gradient(#000, #000) padding-box, var(--gradient-brand-loop) var(--flow, 0%) 0 / 400% 100% border-box;
+  animation: border-flow 6s linear infinite;
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25), inset 0 -3px 11px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.27);
   color: var(--white);
   font-family: var(--font-ui);
@@ -185,6 +192,11 @@ h1, h2, h3, p { margin: 0; }
   80%  { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(0.15em); }
 }
+
+/* Contorno degradê em movimento. --flow anda 66,667% = desloca a imagem (400%) em 200% da
+   largura do botão = exatamente 1 período, então o laço não dá salto. */
+@property --flow { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@keyframes border-flow { from { --flow: 0%; } to { --flow: 66.6667%; } }
 
 /* Miniaturas "montando": brilho passando enquanto processa */
 @keyframes shimmer { from { translate: -120% 0; } to { translate: 120% 0; } }

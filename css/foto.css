@@ -181,7 +181,11 @@ body.foto {
 .act img { width: auto; height: 17px; }
 /* Mesmo estilo dos botões do celular na cabine (Figma 40:3495): principal roxo, secundário escuro com contorno degradê */
 .act:hover { filter: brightness(1.12); }
-.act--save { flex: 1; border: 2px solid transparent; background: linear-gradient(var(--color-surface-button), var(--color-surface-button)) padding-box, var(--gradient-brand) border-box; }
+.act--save {
+  flex: 1; border: 2px solid transparent;
+  background: linear-gradient(var(--color-surface-button), var(--color-surface-button)) padding-box, var(--gradient-brand-loop) var(--flow, 0%) 0 / 400% 100% border-box;
+  animation: border-flow 6s linear infinite;
+}
 .act--share { flex: 1.33; border: 0; background: var(--color-brand); }
 
 /* Fechando: mesmo movimento da abertura, ao contrário (um pouco mais rápido) */
