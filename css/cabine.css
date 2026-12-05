@@ -421,7 +421,8 @@ body:not([data-state="camera"]) .meta { visibility: hidden; }
 .btn--secondary {
   width: calc(var(--u) * 442);
   border: calc(var(--u) * 4.88) solid transparent;
-  background: linear-gradient(var(--color-surface-button), var(--color-surface-button)) padding-box, var(--gradient-brand) border-box;
+  background: linear-gradient(var(--color-surface-button), var(--color-surface-button)) padding-box, var(--gradient-brand-loop) var(--flow, 0%) 0 / 400% 100% border-box;
+  animation: border-flow 6s linear infinite;
 }
 
 /* =========================================================
@@ -545,13 +546,13 @@ body:not([data-state="camera"]) .meta { visibility: hidden; }
     padding: calc(var(--m) * 16) calc(var(--m) * 18);
     border: var(--bw) solid transparent;
     border-radius: calc(var(--m) * 17);
-    background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--gradient-brand) border-box;
+    background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--gradient-brand-loop) var(--flow, 0%) 0 / 400% 100% border-box;
     color: #fff; text-align: left; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition: transform 150ms var(--ease-out);
-    animation: rise 400ms var(--ease-out) both;
+    animation: rise 400ms var(--ease-out) both, border-flow 6s linear infinite;
   }
-  .opcao + .opcao { animation-delay: 80ms; }
+  .opcao + .opcao { animation-delay: 80ms, 0s; }
   .opcao:active { transform: scale(0.98); }
   .opcao__icon { flex: none; width: calc(var(--m) * 44.8); height: calc(var(--m) * 44.8); }
   .opcao__text { flex: 1; display: flex; flex-direction: column; gap: calc(var(--m) * 3); font-family: var(--font-ui); font-weight: 600; }
